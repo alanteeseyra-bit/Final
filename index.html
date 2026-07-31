@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <link rel="stylesheet" href="styles/style.css"/>
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    
+  </h1>
+</body>
+</html><!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuestra galaxia 💫</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+  font-family: Arial;
+  color: white;
+}
+
+/* 🌌 UNIVERSO */
+#universo {
+  width: 3500px;
+  height: 3500px;
+  position: absolute;
+  background: url('https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3');
+  background-size: cover;
+}
+
+/* ⭐ ESTRELLAS */
+.estrella {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 0 15px white;
+  transition: 0.3s;
+}
+
+.estrella img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.estrella:hover {
+  transform:scale(1.2);
+  box-shadow:0 0 30px white;
+}
+
+
+/* 🌙 PANTALLA */
+#pantalla {
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle,#111144,black);
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  z-index:10;
+}
+
+.caja {
+  width:320px;
+}
+
+.caja img {
+  width:100%;
+  border-radius:15px;
+}
+
+#letra {
+  animation:aparecer 1s;
+}
+
+@keyframes aparecer {
+  from {
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+button {
+  margin-top:15px;
+  padding:10px 20px;
+  border-radius:10px;
+}
+
+
+/* 🎵 MÚSICA */
+audio {
+  display:none;
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<audio id="musicaFondo" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+
+<div id="universo"></div>
+
+
+<div id="pantalla">
+
+<div class="caja">
+
+<img id="img">
+
+<h3 id="titulo"></h3>
+
+<p id="letra"></p>
+
+<button onclick="cerrar()">Volver 🌌</button>
+
+</div>
+
+</div><script>
+
+/* 🎵 ACTIVAR MÚSICA DE FONDO */
+const musica = document.getElementById("musicaFondo");
+
+document.addEventListener("click",()=>{
+  musica.play();
+},{once:true});
+
+
+/* ⭐ CANCIONES */
+const canciones = [
+
+{x:200,y:300,img:"cerati.jpg",titulo:"Vueltas por el universo - Gustavo Cerati",letra:"hoy que estas esplendida, y que todo iluminas, demos un paseo por el universo (este tema me hace acordas a vos por que tu eres todo mi universo y cuando veo las estrellas me lo pongo por que me hacen acordarme de vos 💗",audio:"Cerati.mp3"},
+  
+{x:600,y:900,img:"brillas.png",titulo:"Brillas - León Larregui",letra:"brillasss y brillass tan lindo y brillamos juntos, (este tema me hace acordarme de vos siempre y es el que mas me gusta escuchar,es que describe lo que siento cuando estoy con vos, brillas tanto que no puedo ni mirarte y ese brillo tuyo me encanta💖",audio:"brillas.mp3"},
+
+{x:700,y:600,img:"tuyyo.jpg",titulo:"Tu y Yo - La Misma Gente",letra:"apesar de estar ausente, en mi mente estas presente, y no importa la distancia, que a nosotros nos abarque, siento ansias del regreso, siento ansias de besarte y en mis brazos amarrarte y GRITARRR QUE ERESSSS MIAAAAAA ( esta me encanta literalmente describe todo la distancia que tenemos, pero apesar de eso lo mucho pero mucho que te amo y las ganas que tengo de abrazarte, darte muchos beso y estar yo y vos felices y poder decirles a todos que sos miaaaa💖",audio:"tuyyo.mp3"},
+  
+{x:1000,y:400,img:"amarte.jpg",titulo:"Amarte a la Antigua - Eslabon Armado",letra:" amarteeeee ala antiguaaaaa,entregarte mi vidaaa,yenarte de rosas, cantarte cancionesss, pintarte carisias, ( y esta jajaja tambien asi es como me gusta tratarte como ala antigua hoy en dia la generacion esta se olvido como amar, pero yo no, yo te amo ala antigua se cono amar y siemopre me gusta hacerte estas cosas hermosas para vos, te amo mucho💖",audio:"amartealaantigua.mp3"},
+
+{x:1600,y:400,img:"cuco.jpg",titulo:"Amor de Siempre - Cuco",letra:" cuando veo esos ojos ahi es donde quiero vivir, si me besan esos labios ahi es donde quiero morir, mi cancion favorito es cuando me dices te amo (esta me re encanta por que literalmente es todo lo que pienso de vos cuando veo una foto o cualquier cosa que hagas me enamora mucho, amo todo lo que sos, amo tus ojos, labios, pelo, tus ojitos, amo todo)💖",audio:"amordesiempre.mp3"},
+
+{x:1200,y:300,img:"kemujer.jpg",titulo:"Ke Mujer - One Fly, Vasti Yan",letra:"esta lastimosamente no la puede poner pero, esta me gusta mucho por que literalmete es tu cancion es lo que yo hubiera echo si te hiciera una cancion y es de las primeras canciones que te dedique y me acuerdo que te encanto es de mis recuerdo favoritos te amo💗",audio:"kemujer.mp3"},
+
+{x:1400,y:500,img:"harvey.jpg",titulo:"Harvey - Her's",letra:"harvey nobody knows what i see nobody knows im waiting, waiting for you to call, harvey nobody knows what i see everyone thinks im crazy, CRAZY forr you,(esta me encanta de mis favoritas, vos siempre decis por lucho tanto por vos, pero es que vos no ves lo que siento cuando te veo cuando me hablas siento algo tan hermoso y lindo es como que me llenaras el corazon de colores y por eso estoy tan loco por ti)💗",audio:"harvey.mp3"},
+
+{x:1600,y:700,img:"loversrock.jpg",titulo:"Lovers Rock - TV Girl",letra:" que decirte de esta tambien siempre cuando la escucho bien alas noche siempre me hace acordarme mucho de vos de lo hermoso precioso que es tenerte cada dia aunque sea una hora o dos minutos siemore estas para mi y yo lo valoro mucho y vos sabes que yo te amo y que siemore cuando lo necesites hay un chico que esta enamoradisimo de vos que siempre va a estar aca para escucharte💗",audio:"loversrock.mp3"},
+
+{x:900,y:700,img:"reinapepiada.jpg",titulo:"Reina Pepiada - Álvaro Díaz",letra:"Tú mi reina pepiada se que esta semana a sido complica, no ahi rock star sin cuentas de adas pero si estuviese ahi no te faltaria nada (esta me encanta siempre la escucho cuando estoy caminando o en el colectivo, esta es literalmente es todo lo que daria de mi, para vos, horraria tanto para comprarte el sol, por que todo cambia con tu vos, y nunca te faltaria nada, te daria todo lo posible para que este feliz sentimentalmente y materialmente te amooo💗",audio:"reina.mp3"},
+
+{x:2000,y:600,img:"pochiwav.jpg",titulo:"La Pochi - Tomas Metrik",letra:"(esta tampoco pude poner)con vos soy un amor pero con otras soy un forro con vos se amar sano sin enojarme por todo, quiero dedicarte temas aunque nose ni que somos, y hacer un ep complento ampliando tu vos al fondo numca me gusto estar solo y no lo soy cuando te hablo ( ufff ests si me encata, esta expresa todo lo que sale de mi boca lo que estoy pensando mientras hablo con vos imaginate que esta la canto yo por que litrralmente es todo lo que siento💗",audio:"pochi.mp3"},
+
+{x:2200,y:300,img:"franceslimon.jpg",titulo:"Francés Limón - Enanitos Verdes",letra:"esta no tengo mucho que decir solo me gusta por que me hace pensarte y yo y vos somos frances y limon te amo💗",audio:"franceslimon.mp3"},
+
+{x:700,y:900,img:"indio.jpg",titulo:"Y mientras tanto el sol se muere - Indio Solari",letra:" y mientras tanto,el sol se muere y no parece importarnos, mientras te quiero el sol se apaga, y si dios queda en nada o no existe te amareee muchooo masssss (yo la verdad que no escuchaba mucho al indio pero caundo me dijiste que era de tus favoritos, lo empeze a escuchar por vos, y esta cuando la escuche te la queria dedicar por que me encanto💗 te amo "},
+
+{x:500,y:500,img:"miss.jpg",titulo:"Miss - Sosa 66s",letra:"esta no la pude poner ( esta me encanta siempre te la dedico y como dice en la cancion sos mi inspiracion de hits, literalmente por vos estoy haciando esto por que vos me inspiras a hacer estas locuras a aprender cosas nueva para sorprenderte e impresionarte para que veas todo el amor que te tengo💗"},
+
+{x:2800,y:400,img:"puente.jpg",titulo:"Hacer un Puente - La Franela",letra:" si te veo amor del otro lado no voy a dudar,( literalmente yo yo cruzaria cualquier distancia, puente, mar, tierra, aire sabiendo que al otro lado estas vos, mi vida,la unica que hace que mi corazon sienta algo hermoso yo haria cualquier cosa por vos💗",audio:"puente.mp3"},
+
+{x:3000,y:600,img:"mon.png",titulo:"My One and Only Love - Mon Laferte",letra:"tu eresssss lo que yo siempre soñeeee my loveeeee ( esta  es hermosaaa me encata y yo se que a vos tambien te amoooo mi amor vos sos mi my loveeeee y algun dia te voy a ver con ese vestido blanco en el altar ese es mi sueño te amo posta💕",audio:"monlaferte.mp3"},
+
+{x:3200,y:300,img:"sextosentido.jpg",titulo:"Sexto Sentido - 008RACCA",letra:"esta me gusta nomas y siempre me rwcuerda a vos esa historia que subi con tu foto como si fuera la porta de esta cancion fur hermoso vos sos hermosa y sos mi sexto sentido💗",audio:"sextosentido.mp3"},
+
+{x:3400,y:500,img:"tuformadeser.jpg",titulo:"Tu Forma de Ser - Los Auténticos Decadentes",letra:" me vuelveeeee loco tu forma de serr ( y esta ya lo dice todo, amo tu forma de ser, el como tratas alas persona, lo sincera que sos, lo hermosa que te ves haciendo cosas que te gustan, me quedaria mirandote por horas, amo todo, amo toda tu forma de ser con todas tus etapas te amo mi amor💗",audio:"decadentes.mp3"},
+
+{x:1000,y:500,img:"tupaz.jpg",titulo:"Tu paz - Milo J",letra:"y cuando este mal, se que tu mirada hara que sonria, si miro pa tras si lloro al pasado haces qur me ria, nose que hice para merecerte pero estoy agradecido,( bueno esta la verdad si la re dedico, gracias ppr salvarme de todo por quitarme las profundas heridas que tenia de crearme un corazon nuevo de poco a poco, sos de las pocas personas que me haceb feliz y suiempre voy a estar agradecido te amo infinito maia💗"},
+
+{x:900,y:600,img:"mykindofwoman.jpg",titulo:"My Kind of Woman - Mac DeMarco",letra:"fua este es un temazo, me encantaria que seamos nosotros dos pasando momentos felices sin que nadie nos detenga, por que sos la mujer que siempre soñe, sos el unico angel en este infierno💗",audio:"mac.mp3"},
+
+{x:1100,y:700,img:"labiosrotos.jpg",titulo:"Labios Rotos - Zoé",letra:" y sos hermosa linda,tierna, sos inrremplazable, sos unica el mundo sos algo que sucede una ves en la vida y me sucedio ami y es por eso que no me rindo, te amo mucho amor encerio💗",audio:"zoe.mp3"},
+
+];
+
+
+const universo=document.getElementById("universo");
+
+
+/* ⭐ CREAR ESTRELLAS */
+
+canciones.forEach(c=>{
+
+let d=document.createElement("div");
+
+d.className="estrella";
+
+d.style.left=c.x+"px";
+d.style.top=c.y+"px";
+
+
+let img=document.createElement("img");
+
+img.src=c.img;
+
+
+d.appendChild(img);
+
+
+d.onclick=()=>{
+    document.getElementById("pantalla").style.display="flex";
+    document.getElementById("img").src=c.img;
+    document.getElementById("titulo").innerText=c.titulo;
+    document.getElementById("letra").innerText=c.letra;
+
+    let musica = document.getElementById("musica");
+    musica.src = c.audio;
+    musica.play();
+};
+
+
+universo.appendChild(d);
+
+});
+
+
+
+/* ❌ CERRAR */
+
+function cerrar(){
+  document.getElementById("pantalla").style.display="none";
+
+  let musica = document.getElementById("musica");
+  musica.pause();
+  musica.currentTime = 0;
+}
+
+
+
+/* 📱 MOVER GALAXIA */
+
+let startX=0;
+let startY=0;
+let moveX=0;
+let moveY=0;
+
+
+document.addEventListener("touchstart",e=>{
+
+startX=e.touches[0].clientX;
+startY=e.touches[0].clientY;
+
+});
+
+
+document.addEventListener("touchmove",e=>{
+
+let x=e.touches[0].clientX;
+let y=e.touches[0].clientY;
+
+
+moveX += x-startX;
+moveY += y-startY;
+
+
+universo.style.transform=
+`translate(${moveX}px,${moveY}px)`;
+
+
+startX=x;
+startY=y;
+
+});
+
+</script>
+<audio id="musica"></audio>
+</body>
+</html>
